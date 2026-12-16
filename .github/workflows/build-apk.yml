@@ -20,11 +20,10 @@ jobs:
       - name: Baixar arquivos do GitHub
         uses: actions/checkout@v4
 
-      - name: Extrair projeto
-        run: |
-          mkdir -p project
-          unzip -o AllControl_Fase1_Versao_1_2.zip -d project
-
+- name: Extrair projeto
+  run: |
+    mkdir -p project
+    unzip -o AllControl_Fase1_Versao_1_3.zip -d project
 
       - name: Configurar Java
         uses: actions/setup-java@v4
