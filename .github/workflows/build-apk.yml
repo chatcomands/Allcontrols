@@ -1,4 +1,4 @@
-
+```yaml
 name: Build AllControl APK
 
 on:
@@ -20,10 +20,10 @@ jobs:
       - name: Baixar arquivos do GitHub
         uses: actions/checkout@v4
 
-- name: Extrair projeto
-  run: |
-    mkdir -p project
-    unzip -o AllControl_Fase1_Versao_1_3.zip -d project
+      - name: Extrair projeto
+        run: |
+          mkdir -p project
+          unzip -o AllControl_Fase1_Versao_1_3.zip -d project
 
       - name: Configurar Java
         uses: actions/setup-java@v4
@@ -48,7 +48,6 @@ jobs:
         run: |
           ls -la
           test -f settings.gradle.kts
-
         working-directory: project/AllControl_Fase1
 
       - name: Compilar APK
@@ -61,3 +60,4 @@ jobs:
           name: AllControl-debug-apk
           path: project/AllControl_Fase1/app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
+```
