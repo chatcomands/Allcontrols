@@ -17,8 +17,13 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Baixar arquivos do projeto
+      - name: Baixar arquivos do GitHub
         uses: actions/checkout@v4
+
+      - name: Extrair projeto
+        run: |
+          mkdir -p project
+          unzip -o AllControl_Fase1_Versao_1_1_com_icone.zip -d project
 
       - name: Configurar Java
         uses: actions/setup-java@v4
@@ -39,13 +44,20 @@ jobs:
           sdkmanager "platforms;android-35"
           sdkmanager "build-tools;35.0.0"
 
+      - name: Verificar pasta do projeto
+        run: |
+          ls -la
+          test -f settings.gradle.kts
+
+        working-directory: project/AllControl_Fase1
+
       - name: Compilar APK
         run: gradle --no-daemon assembleDebug
-        working-directory: AllControl_Fase1
+        working-directory: project/AllControl_Fase1
 
-      - name: Enviar APK
+      - name: Disponibilizar APK
         uses: actions/upload-artifact@v4
         with:
           name: AllControl-debug-apk
-          path: AllControl_Fase1/app/build/outputs/apk/debug/*.apk
+          path: project/AllControl_Fase1/app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
