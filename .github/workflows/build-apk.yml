@@ -32,7 +32,7 @@ jobs:
           packages: platform-tools
 
       - name: Build APK
-        working-directory: project
+        working-directory: project/AllControl_Fase1_Completo
         run: gradle assembleDebug
 
       - name: Upload APK
